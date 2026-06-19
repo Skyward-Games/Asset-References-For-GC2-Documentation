@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validation &amp; Usage · Asset References for Game Creator 2</title>
+  <meta name="description" content="Centralized asset lookup and streaming workflows for smarter Game Creator 2 projects.">
+  <meta name="theme-color" content="#fff8f1">
+  <meta property="og:title" content="Validation &amp; Usage · Asset References for Game Creator 2">
+  <meta property="og:description" content="Centralized asset lookup and streaming workflows for smarter Game Creator 2 projects.">
+  <meta property="og:image" content="assets/icon.png">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div aria-hidden="true" class="reading-progress" data-reading-progress></div>
+  <div class="topbar">
+    
+<a aria-label="Documentation home" class="brand" href="index.html">
+  <span class="brand-mark"><img src="assets/icon.png" alt="" aria-hidden="true"></span>
+  <span><span class="brand-title">Asset References</span><span class="brand-subtitle">Game Creator 2 Module</span></span>
+</a>
+    <div class="topbar-actions">
+      <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true" class="icon">☾</span><span class="label">Dark</span></button>
+      <button class="menu-btn" data-menu type="button">Menu</button>
+    </div>
+  </div>
+  <div class="layout">
+    <aside class="sidebar">
+      
+<a aria-label="Documentation home" class="brand" href="index.html">
+  <span class="brand-mark"><img src="assets/icon.png" alt="" aria-hidden="true"></span>
+  <span><span class="brand-title">Asset References</span><span class="brand-subtitle">Game Creator 2 Module</span></span>
+</a>
+      <label class="search-wrap"><span class="sr-only">Search documentation</span><input class="search" data-search placeholder="Search documentation..." type="search"></label>
+      <nav aria-label="Documentation navigation" class="nav"><a class="nav-link" data-page="index.html" href="index.html">Introduction</a>
+<a class="nav-link" data-page="getting-started.html" href="getting-started.html">Getting Started</a>
+<a class="nav-link" data-page="database-manager.html" href="database-manager.html">Database Manager</a>
+<a class="nav-link" data-page="register-and-select.html" href="register-and-select.html">Register & Select</a>
+<a class="nav-link" data-page="streaming-addressables.html" href="streaming-addressables.html">Streaming & Addressables</a>
+<a class="nav-link" data-page="game-creator-integration.html" href="game-creator-integration.html">Game Creator Integration</a>
+<a class="nav-link" data-page="runtime-api.html" href="runtime-api.html">Runtime API</a>
+<a class="nav-link" data-page="validation-and-usage.html" href="validation-and-usage.html">Validation & Usage</a>
+<a class="nav-link" data-page="examples.html" href="examples.html">Examples</a>
+<a class="nav-link" data-page="best-practices.html" href="best-practices.html">Best Practices</a>
+<a class="nav-link" data-page="troubleshooting.html" href="troubleshooting.html">Troubleshooting</a>
+<a class="nav-link" data-page="changelog.html" href="changelog.html">Changelog</a></nav>
+      <div class="sidebar-actions">
+        <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true" class="icon">☾</span><span class="label">Dark</span></button>
+      </div>
+      <div class="sidebar-footer">
+        <span>Skyward Games</span>
+        <a href="https://skywardgames.com.br/" rel="noopener" target="_blank">Website</a>
+        <a href="https://discord.gg/DTXjRH5TVz" rel="noopener" target="_blank">Support Discord</a>
+      </div>
+    </aside>
+    <div class="content">
+      <main class="page" id="main-content">
+        <h1 id="validation-usage"><a class="anchor" href="#validation-usage" aria-label="Link to this section">#</a>Validation &amp; Usage</h1>
+<p>Validation keeps the repository healthy. Usage scanning helps you understand where Reference IDs are serialized across project assets, scenes, and prefabs.</p>
+<h2 id="routine-validation"><a class="anchor" href="#routine-validation" aria-label="Link to this section">#</a>Routine Validation</h2>
+<p>Click <code>Validate</code> from the database toolbar or selected-entry validation panel. Routine validation checks the repository itself:</p>
+<ul>
+<li>Empty or invalid IDs.</li>
+<li>Duplicate enabled IDs.</li>
+<li>Missing assets.</li>
+<li>Scene object references instead of project assets or prefabs.</li>
+<li>Type mismatches.</li>
+<li>Disabled entries that affect runtime cache.</li>
+<li>Streamed metadata status.</li>
+<li>Addressables availability for Streamed entries.</li>
+</ul>
+<p>Some validation rows include quick fix actions.</p>
+<h2 id="usage-audit"><a class="anchor" href="#usage-audit" aria-label="Link to this section">#</a>Usage Audit</h2>
+<p>Use <code>All Usages</code> or the selected-entry <code>Usages</code> action to scan serialized project content for <code>AssetReferenceId</code> fields.</p>
+<p>Usage auditing is intentionally separate from routine validation. It is deeper and more maintenance-oriented, so run it when you are renaming IDs, removing entries, checking disabled references, or preparing a release.</p>
+<h2 id="rename-support"><a class="anchor" href="#rename-support" aria-label="Link to this section">#</a>Rename Support</h2>
+<p>Static string ID usages can be found and updated during rename workflows. Dynamic string-property sources are valid runtime inputs, but they are not renameable database IDs because their value is resolved at runtime.</p>
+<h2 id="duplicate-ids"><a class="anchor" href="#duplicate-ids" aria-label="Link to this section">#</a>Duplicate IDs</h2>
+<p>Only one enabled entry can use a Reference ID. If duplicates are reported, rename, disable, or remove one of the entries.</p>
+<h2 id="build-confidence"><a class="anchor" href="#build-confidence" aria-label="Link to this section">#</a>Build Confidence</h2>
+<p>Run validation after importing examples, changing Addressables metadata, renaming large asset groups, or deleting project content. Treat validation as a normal content-maintenance step rather than a last-minute rescue tool.</p>
+
+<figure class="media-figure">
+  <div class="media-head"><span class="media-kind">Screenshot</span><a class="media-open" href="assets/media/advanced-details-snippets.png" rel="noopener" target="_blank">Open full size</a></div>
+  <a class="media-link" href="assets/media/advanced-details-snippets.png" rel="noopener" target="_blank"><img src="assets/media/advanced-details-snippets.png" alt="Advanced details panel with tags, category, notes, C# snippets, actions, and validation" loading="lazy"></a>
+  <figcaption>Advanced details panel with tags, category, notes, C# snippets, actions, and validation</figcaption>
+</figure>
+        <nav aria-label="Page navigation" class="page-nav"><a class="prev" href="runtime-api.html"><span class="label">Previous</span><span class="title">&larr; Runtime API</span></a><a class="next" href="examples.html"><span class="label">Next</span><span class="title">Examples &rarr;</span></a></nav>
+        <footer class="page-footer">
+          <span>Asset References for Game Creator 2 documentation</span>
+          <span class="footer-links"><a href="https://skywardgames.com.br/" rel="noopener" target="_blank">Website</a><a href="https://www.youtube.com/@skywardgames-youtube" rel="noopener" target="_blank">YouTube</a><a href="https://x.com/skyward_games" rel="noopener" target="_blank">Twitter/X</a></span>
+        </footer>
+      </main>
+      <aside aria-label="On this page" class="toc"><span class="toc-title">On this page</span><nav><a class="toc-h2" href="#routine-validation">Routine Validation</a>
+<a class="toc-h2" href="#usage-audit">Usage Audit</a>
+<a class="toc-h2" href="#rename-support">Rename Support</a>
+<a class="toc-h2" href="#duplicate-ids">Duplicate IDs</a>
+<a class="toc-h2" href="#build-confidence">Build Confidence</a></nav></aside>
+    </div>
+  </div>
+  <script src="assets/script.js"></script>
+</body>
+</html>

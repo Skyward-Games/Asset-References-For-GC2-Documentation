@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runtime API · Asset References for Game Creator 2</title>
+  <meta name="description" content="Centralized asset lookup and streaming workflows for smarter Game Creator 2 projects.">
+  <meta name="theme-color" content="#fff8f1">
+  <meta property="og:title" content="Runtime API · Asset References for Game Creator 2">
+  <meta property="og:description" content="Centralized asset lookup and streaming workflows for smarter Game Creator 2 projects.">
+  <meta property="og:image" content="assets/icon.png">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div aria-hidden="true" class="reading-progress" data-reading-progress></div>
+  <div class="topbar">
+    
+<a aria-label="Documentation home" class="brand" href="index.html">
+  <span class="brand-mark"><img src="assets/icon.png" alt="" aria-hidden="true"></span>
+  <span><span class="brand-title">Asset References</span><span class="brand-subtitle">Game Creator 2 Module</span></span>
+</a>
+    <div class="topbar-actions">
+      <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true" class="icon">☾</span><span class="label">Dark</span></button>
+      <button class="menu-btn" data-menu type="button">Menu</button>
+    </div>
+  </div>
+  <div class="layout">
+    <aside class="sidebar">
+      
+<a aria-label="Documentation home" class="brand" href="index.html">
+  <span class="brand-mark"><img src="assets/icon.png" alt="" aria-hidden="true"></span>
+  <span><span class="brand-title">Asset References</span><span class="brand-subtitle">Game Creator 2 Module</span></span>
+</a>
+      <label class="search-wrap"><span class="sr-only">Search documentation</span><input class="search" data-search placeholder="Search documentation..." type="search"></label>
+      <nav aria-label="Documentation navigation" class="nav"><a class="nav-link" data-page="index.html" href="index.html">Introduction</a>
+<a class="nav-link" data-page="getting-started.html" href="getting-started.html">Getting Started</a>
+<a class="nav-link" data-page="database-manager.html" href="database-manager.html">Database Manager</a>
+<a class="nav-link" data-page="register-and-select.html" href="register-and-select.html">Register & Select</a>
+<a class="nav-link" data-page="streaming-addressables.html" href="streaming-addressables.html">Streaming & Addressables</a>
+<a class="nav-link" data-page="game-creator-integration.html" href="game-creator-integration.html">Game Creator Integration</a>
+<a class="nav-link" data-page="runtime-api.html" href="runtime-api.html">Runtime API</a>
+<a class="nav-link" data-page="validation-and-usage.html" href="validation-and-usage.html">Validation & Usage</a>
+<a class="nav-link" data-page="examples.html" href="examples.html">Examples</a>
+<a class="nav-link" data-page="best-practices.html" href="best-practices.html">Best Practices</a>
+<a class="nav-link" data-page="troubleshooting.html" href="troubleshooting.html">Troubleshooting</a>
+<a class="nav-link" data-page="changelog.html" href="changelog.html">Changelog</a></nav>
+      <div class="sidebar-actions">
+        <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true" class="icon">☾</span><span class="label">Dark</span></button>
+      </div>
+      <div class="sidebar-footer">
+        <span>Skyward Games</span>
+        <a href="https://skywardgames.com.br/" rel="noopener" target="_blank">Website</a>
+        <a href="https://discord.gg/DTXjRH5TVz" rel="noopener" target="_blank">Support Discord</a>
+      </div>
+    </aside>
+    <div class="content">
+      <main class="page" id="main-content">
+        <h1 id="runtime-api"><a class="anchor" href="#runtime-api" aria-label="Link to this section">#</a>Runtime API</h1>
+<p>Use the static <code>AssetReferences</code> facade for runtime lookup, streaming control, and event observation.</p>
+<h2 id="common-tasks"><a class="anchor" href="#common-tasks" aria-label="Link to this section">#</a>Common Tasks</h2>
+<p>The selected reference&#x27;s Advanced details panel can copy the ID, a typed <code>Get&lt;T&gt;</code> snippet, or a safe <code>TryGet&lt;T&gt;</code> snippet.</p>
+
+<figure class="media-figure">
+  <div class="media-head"><span class="media-kind">Screenshot</span><a class="media-open" href="assets/media/advanced-details-snippets.png" rel="noopener" target="_blank">Open full size</a></div>
+  <a class="media-link" href="assets/media/advanced-details-snippets.png" rel="noopener" target="_blank"><img src="assets/media/advanced-details-snippets.png" alt="Advanced details panel with tags, category, notes, C# snippets, actions, and validation" loading="lazy"></a>
+  <figcaption>Advanced details panel with tags, category, notes, C# snippets, actions, and validation</figcaption>
+</figure>
+<pre><code class="language-csharp">using SkywardGames.AssetReferences;
+using UnityEngine;
+
+AudioClip clip = AssetReferences.Get&lt;AudioClip&gt;(&quot;audio-hit-impact&quot;);
+
+if (AssetReferences.TryGet(&quot;prefab-boss-enemy&quot;, out GameObject prefab))
+{
+    Object.Instantiate(prefab);
+}</code></pre>
+<h2 id="methods"><a class="anchor" href="#methods" aria-label="Link to this section">#</a>Methods</h2>
+<table><thead><tr><th>Method</th><th>Purpose</th></tr></thead><tbody><tr><td><code>Exists(string id)</code></td><td>Returns true when an enabled reference exists.</td></tr><tr><td><code>IsLoaded(string id)</code></td><td>Returns true when a Direct asset is cached or a Streamed asset is loaded.</td></tr><tr><td><code>Get(string id)</code></td><td>Resolves a Unity object or returns null.</td></tr><tr><td><code>Get&lt;T&gt;(string id)</code></td><td>Resolves a typed Unity object or returns null.</td></tr><tr><td><code>TryGet(string id, out Object asset)</code></td><td>Safe object resolve with a success flag.</td></tr><tr><td><code>TryGet&lt;T&gt;(string id, out T asset)</code></td><td>Safe typed resolve with a success flag.</td></tr><tr><td><code>GetAsync&lt;T&gt;(string id)</code></td><td>Async typed resolve, useful for Streamed entries.</td></tr><tr><td><code>TryGetEntry(string id, out AssetReferenceEntry entry)</code></td><td>Gets repository metadata.</td></tr><tr><td><code>GetAll()</code></td><td>Returns registered enabled entries.</td></tr><tr><td><code>Preload(string id)</code></td><td>Starts loading a Streamed asset.</td></tr><tr><td><code>Release(string id)</code></td><td>Releases a loaded Streamed asset.</td></tr><tr><td><code>ReleaseAll()</code></td><td>Releases all loaded Streamed handles.</td></tr><tr><td><code>RebuildCache()</code></td><td>Rebuilds runtime lookup state.</td></tr></tbody></table>
+<h2 id="direct-and-streamed-resolution"><a class="anchor" href="#direct-and-streamed-resolution" aria-label="Link to this section">#</a>Direct And Streamed Resolution</h2>
+<p>Direct entries resolve synchronously from serialized references. Streamed entries load through Addressables. Synchronous getters keep existing GC2 integrations simple, while <code>GetAsync&lt;T&gt;</code> is available when custom code wants async flow.</p>
+<p>Disabled entries are skipped during cache initialization.</p>
+<h2 id="runtime-events"><a class="anchor" href="#runtime-events" aria-label="Link to this section">#</a>Runtime Events</h2>
+<pre><code class="language-csharp">AssetReferences.Resolved += args =&gt;
+{
+    Debug.Log($&quot;Resolved {args.Id}: {args.Asset}&quot;);
+};
+
+AssetReferences.Missing += args =&gt;
+{
+    Debug.LogWarning($&quot;Missing Asset Reference: {args.Id}&quot;);
+};</code></pre>
+<p>Events include:</p>
+<ul>
+<li><code>Resolved</code></li>
+<li><code>StreamedLoaded</code></li>
+<li><code>Released</code></li>
+<li><code>Missing</code></li>
+</ul>
+<p>Each event receives <code>AssetReferenceEventArgs</code> with <code>Id</code>, <code>Entry</code>, <code>Asset</code>, and <code>LoadMode</code>.</p>
+<h2 id="game-creator-variable-helpers"><a class="anchor" href="#game-creator-variable-helpers" aria-label="Link to this section">#</a>Game Creator Variable Helpers</h2>
+<pre><code class="language-csharp">using GameCreator.Runtime.Variables;
+using SkywardGames.AssetReferences.GameCreator;
+using UnityEngine;
+
+public sealed class ReferenceVariableExample : MonoBehaviour
+{
+    [SerializeField] private LocalNameVariables variables;
+
+    private void Start()
+    {
+        AssetReferenceVariables.Set(this.variables, &quot;current-music&quot;, &quot;audio-menu-theme&quot;);
+
+        if (AssetReferenceVariables.TryGet(this.variables, &quot;current-music&quot;, out AudioClip clip))
+        {
+            Debug.Log($&quot;Resolved {clip.name}&quot;);
+        }
+    }
+}</code></pre>
+        <nav aria-label="Page navigation" class="page-nav"><a class="prev" href="game-creator-integration.html"><span class="label">Previous</span><span class="title">&larr; Game Creator Integration</span></a><a class="next" href="validation-and-usage.html"><span class="label">Next</span><span class="title">Validation & Usage &rarr;</span></a></nav>
+        <footer class="page-footer">
+          <span>Asset References for Game Creator 2 documentation</span>
+          <span class="footer-links"><a href="https://skywardgames.com.br/" rel="noopener" target="_blank">Website</a><a href="https://www.youtube.com/@skywardgames-youtube" rel="noopener" target="_blank">YouTube</a><a href="https://x.com/skyward_games" rel="noopener" target="_blank">Twitter/X</a></span>
+        </footer>
+      </main>
+      <aside aria-label="On this page" class="toc"><span class="toc-title">On this page</span><nav><a class="toc-h2" href="#common-tasks">Common Tasks</a>
+<a class="toc-h2" href="#methods">Methods</a>
+<a class="toc-h2" href="#direct-and-streamed-resolution">Direct And Streamed Resolution</a>
+<a class="toc-h2" href="#runtime-events">Runtime Events</a>
+<a class="toc-h2" href="#game-creator-variable-helpers">Game Creator Variable Helpers</a></nav></aside>
+    </div>
+  </div>
+  <script src="assets/script.js"></script>
+</body>
+</html>

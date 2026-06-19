@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog · Asset References for Game Creator 2</title>
+  <meta name="description" content="Centralized asset lookup and streaming workflows for smarter Game Creator 2 projects.">
+  <meta name="theme-color" content="#fff8f1">
+  <meta property="og:title" content="Changelog · Asset References for Game Creator 2">
+  <meta property="og:description" content="Centralized asset lookup and streaming workflows for smarter Game Creator 2 projects.">
+  <meta property="og:image" content="assets/icon.png">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div aria-hidden="true" class="reading-progress" data-reading-progress></div>
+  <div class="topbar">
+    
+<a aria-label="Documentation home" class="brand" href="index.html">
+  <span class="brand-mark"><img src="assets/icon.png" alt="" aria-hidden="true"></span>
+  <span><span class="brand-title">Asset References</span><span class="brand-subtitle">Game Creator 2 Module</span></span>
+</a>
+    <div class="topbar-actions">
+      <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true" class="icon">☾</span><span class="label">Dark</span></button>
+      <button class="menu-btn" data-menu type="button">Menu</button>
+    </div>
+  </div>
+  <div class="layout">
+    <aside class="sidebar">
+      
+<a aria-label="Documentation home" class="brand" href="index.html">
+  <span class="brand-mark"><img src="assets/icon.png" alt="" aria-hidden="true"></span>
+  <span><span class="brand-title">Asset References</span><span class="brand-subtitle">Game Creator 2 Module</span></span>
+</a>
+      <label class="search-wrap"><span class="sr-only">Search documentation</span><input class="search" data-search placeholder="Search documentation..." type="search"></label>
+      <nav aria-label="Documentation navigation" class="nav"><a class="nav-link" data-page="index.html" href="index.html">Introduction</a>
+<a class="nav-link" data-page="getting-started.html" href="getting-started.html">Getting Started</a>
+<a class="nav-link" data-page="database-manager.html" href="database-manager.html">Database Manager</a>
+<a class="nav-link" data-page="register-and-select.html" href="register-and-select.html">Register & Select</a>
+<a class="nav-link" data-page="streaming-addressables.html" href="streaming-addressables.html">Streaming & Addressables</a>
+<a class="nav-link" data-page="game-creator-integration.html" href="game-creator-integration.html">Game Creator Integration</a>
+<a class="nav-link" data-page="runtime-api.html" href="runtime-api.html">Runtime API</a>
+<a class="nav-link" data-page="validation-and-usage.html" href="validation-and-usage.html">Validation & Usage</a>
+<a class="nav-link" data-page="examples.html" href="examples.html">Examples</a>
+<a class="nav-link" data-page="best-practices.html" href="best-practices.html">Best Practices</a>
+<a class="nav-link" data-page="troubleshooting.html" href="troubleshooting.html">Troubleshooting</a>
+<a class="nav-link" data-page="changelog.html" href="changelog.html">Changelog</a></nav>
+      <div class="sidebar-actions">
+        <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true" class="icon">☾</span><span class="label">Dark</span></button>
+      </div>
+      <div class="sidebar-footer">
+        <span>Skyward Games</span>
+        <a href="https://skywardgames.com.br/" rel="noopener" target="_blank">Website</a>
+        <a href="https://discord.gg/DTXjRH5TVz" rel="noopener" target="_blank">Support Discord</a>
+      </div>
+    </aside>
+    <div class="content">
+      <main class="page" id="main-content">
+        <h1 id="changelog"><a class="anchor" href="#changelog" aria-label="Link to this section">#</a>Changelog</h1>
+<p>All notable changes to Asset References for Game Creator 2 are documented here.</p>
+<h2 id="unreleased"><a class="anchor" href="#unreleased" aria-label="Link to this section">#</a>Unreleased</h2>
+<h3 id="added"><a class="anchor" href="#added" aria-label="Link to this section">#</a>Added</h3>
+<ul>
+<li>Full uninstall menu at <code>Game Creator &gt; Uninstall &gt; Asset References</code>.</li>
+<li>Asset Reference value type for Game Creator 2 local and global name variables.</li>
+<li>Runtime <code>AssetReferenceVariables</code> helpers for setting, reading, and resolving asset-reference variables from code.</li>
+</ul>
+<h2 id="1-0-0-2026-06-11"><a class="anchor" href="#1-0-0-2026-06-11" aria-label="Link to this section">#</a>1.0.0 - 2026-06-11</h2>
+<h3 id="added"><a class="anchor" href="#added" aria-label="Link to this section">#</a>Added</h3>
+<ul>
+<li>Universal asset database for managing Unity project assets by stable readable IDs.</li>
+<li>Direct mode for serialized references that load synchronously at runtime.</li>
+<li>Streamed mode for dynamic loading through Unity Addressables.</li>
+<li>Addressables auto-sync, status validation, and one-click repair.</li>
+<li>Streaming preload policies: Auto, Preload On Start, On Scene Load, Manual.</li>
+<li>Streaming release policies: Auto, Manual, Immediate.</li>
+<li>Game Creator 2 Properties for GameObject, AudioClip, Material, Sprite, Texture, Texture2D, AnimationClip, and Scene build index.</li>
+<li>Game Creator 2 Instructions for preload/release controls and resolve-to-variable workflows.</li>
+<li>Game Creator 2 Conditions for Exists, Is Loaded, Is Enabled, and Load Mode.</li>
+<li>Game Creator 2 Events for resolved, loaded, released, and missing reference flows.</li>
+<li>Usage scanner for serialized <code>AssetReferenceId</code> fields.</li>
+<li>Inspector add button and Project context menus for single and bulk registration.</li>
+<li>C# runtime snippet copy actions.</li>
+<li>Database validator for repository, ID, asset, type, and Addressables health.</li>
+<li>Examples installer for quick-start and visual-scripting sample scenes.</li>
+</ul>
+        <nav aria-label="Page navigation" class="page-nav"><a class="prev" href="troubleshooting.html"><span class="label">Previous</span><span class="title">&larr; Troubleshooting</span></a><span class="empty"></span></nav>
+        <footer class="page-footer">
+          <span>Asset References for Game Creator 2 documentation</span>
+          <span class="footer-links"><a href="https://skywardgames.com.br/" rel="noopener" target="_blank">Website</a><a href="https://www.youtube.com/@skywardgames-youtube" rel="noopener" target="_blank">YouTube</a><a href="https://x.com/skyward_games" rel="noopener" target="_blank">Twitter/X</a></span>
+        </footer>
+      </main>
+      <aside aria-label="On this page" class="toc"><span class="toc-title">On this page</span><nav><a class="toc-h2" href="#unreleased">Unreleased</a>
+<a class="toc-h3" href="#added">Added</a>
+<a class="toc-h2" href="#1-0-0-2026-06-11">1.0.0 - 2026-06-11</a>
+<a class="toc-h3" href="#added">Added</a></nav></aside>
+    </div>
+  </div>
+  <script src="assets/script.js"></script>
+</body>
+</html>

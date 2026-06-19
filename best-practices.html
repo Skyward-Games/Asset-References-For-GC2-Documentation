@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Best Practices · Asset References for Game Creator 2</title>
+  <meta name="description" content="Centralized asset lookup and streaming workflows for smarter Game Creator 2 projects.">
+  <meta name="theme-color" content="#fff8f1">
+  <meta property="og:title" content="Best Practices · Asset References for Game Creator 2">
+  <meta property="og:description" content="Centralized asset lookup and streaming workflows for smarter Game Creator 2 projects.">
+  <meta property="og:image" content="assets/icon.png">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div aria-hidden="true" class="reading-progress" data-reading-progress></div>
+  <div class="topbar">
+    
+<a aria-label="Documentation home" class="brand" href="index.html">
+  <span class="brand-mark"><img src="assets/icon.png" alt="" aria-hidden="true"></span>
+  <span><span class="brand-title">Asset References</span><span class="brand-subtitle">Game Creator 2 Module</span></span>
+</a>
+    <div class="topbar-actions">
+      <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true" class="icon">☾</span><span class="label">Dark</span></button>
+      <button class="menu-btn" data-menu type="button">Menu</button>
+    </div>
+  </div>
+  <div class="layout">
+    <aside class="sidebar">
+      
+<a aria-label="Documentation home" class="brand" href="index.html">
+  <span class="brand-mark"><img src="assets/icon.png" alt="" aria-hidden="true"></span>
+  <span><span class="brand-title">Asset References</span><span class="brand-subtitle">Game Creator 2 Module</span></span>
+</a>
+      <label class="search-wrap"><span class="sr-only">Search documentation</span><input class="search" data-search placeholder="Search documentation..." type="search"></label>
+      <nav aria-label="Documentation navigation" class="nav"><a class="nav-link" data-page="index.html" href="index.html">Introduction</a>
+<a class="nav-link" data-page="getting-started.html" href="getting-started.html">Getting Started</a>
+<a class="nav-link" data-page="database-manager.html" href="database-manager.html">Database Manager</a>
+<a class="nav-link" data-page="register-and-select.html" href="register-and-select.html">Register & Select</a>
+<a class="nav-link" data-page="streaming-addressables.html" href="streaming-addressables.html">Streaming & Addressables</a>
+<a class="nav-link" data-page="game-creator-integration.html" href="game-creator-integration.html">Game Creator Integration</a>
+<a class="nav-link" data-page="runtime-api.html" href="runtime-api.html">Runtime API</a>
+<a class="nav-link" data-page="validation-and-usage.html" href="validation-and-usage.html">Validation & Usage</a>
+<a class="nav-link" data-page="examples.html" href="examples.html">Examples</a>
+<a class="nav-link" data-page="best-practices.html" href="best-practices.html">Best Practices</a>
+<a class="nav-link" data-page="troubleshooting.html" href="troubleshooting.html">Troubleshooting</a>
+<a class="nav-link" data-page="changelog.html" href="changelog.html">Changelog</a></nav>
+      <div class="sidebar-actions">
+        <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true" class="icon">☾</span><span class="label">Dark</span></button>
+      </div>
+      <div class="sidebar-footer">
+        <span>Skyward Games</span>
+        <a href="https://skywardgames.com.br/" rel="noopener" target="_blank">Website</a>
+        <a href="https://discord.gg/DTXjRH5TVz" rel="noopener" target="_blank">Support Discord</a>
+      </div>
+    </aside>
+    <div class="content">
+      <main class="page" id="main-content">
+        <h1 id="best-practices"><a class="anchor" href="#best-practices" aria-label="Link to this section">#</a>Best Practices</h1>
+<p>Use Asset References as a stable project language, not just a shortcut for object fields.</p>
+<h2 id="naming-ids"><a class="anchor" href="#naming-ids" aria-label="Link to this section">#</a>Naming IDs</h2>
+<p>Prefer IDs that describe how the asset is used:</p>
+<pre><code class="language-text">audio-music-battle-theme
+audio-hit-impact
+prefab-boss-enemy
+sprite-ui-key-icon
+material-slime
+scene-dungeon-entry</code></pre>
+<p>Keep IDs lowercase, readable, and stable. Avoid using temporary file names that are likely to change.</p>
+<h2 id="categories-and-tags"><a class="anchor" href="#categories-and-tags" aria-label="Link to this section">#</a>Categories And Tags</h2>
+<p>Use category for broad grouping and tags for workflow-specific filters.</p>
+<table><thead><tr><th>Field</th><th>Good use</th></tr></thead><tbody><tr><td>Category</td><td><code>audio</code>, <code>ui</code>, <code>prefabs</code>, <code>materials</code>, <code>scenes</code></td></tr><tr><td>Tags</td><td><code>combat</code>, <code>menu</code>, <code>example</code>, <code>streamed</code>, <code>boss</code></td></tr></tbody></table>
+<p>Tags are also useful for Addressables labels on Streamed entries.</p>
+<h2 id="direct-first"><a class="anchor" href="#direct-first" aria-label="Link to this section">#</a>Direct First</h2>
+<p>Start with Direct references unless you know an asset needs streaming. Direct mode is simpler, synchronous, and ideal for always-needed content.</p>
+<h2 id="stream-intentionally"><a class="anchor" href="#stream-intentionally" aria-label="Link to this section">#</a>Stream Intentionally</h2>
+<p>Use Streamed mode for large optional assets, scene-specific content, or assets that should be loaded and released around gameplay beats. Choose preload and release policies deliberately.</p>
+<h2 id="keep-disabled-entries-visible"><a class="anchor" href="#keep-disabled-entries-visible" aria-label="Link to this section">#</a>Keep Disabled Entries Visible</h2>
+<p>Disable entries when you need to temporarily remove runtime access without losing metadata, usages, or naming history. Remove entries when the ID should no longer exist.</p>
+<h2 id="avoid-scene-objects"><a class="anchor" href="#avoid-scene-objects" aria-label="Link to this section">#</a>Avoid Scene Objects</h2>
+<p>Asset References are for project assets and prefabs, not scene instances. Use Game Creator Alias for scene object IDs.</p>
+<h2 id="validate-after-content-changes"><a class="anchor" href="#validate-after-content-changes" aria-label="Link to this section">#</a>Validate After Content Changes</h2>
+<p>Run validation after asset moves, bulk generation, Addressables changes, package imports, and before release builds.</p>
+
+<figure class="media-figure">
+  <div class="media-head"><span class="media-kind">Screenshot</span><a class="media-open" href="assets/media/global-config.png" rel="noopener" target="_blank">Open full size</a></div>
+  <a class="media-link" href="assets/media/global-config.png" rel="noopener" target="_blank"><img src="assets/media/global-config.png" alt="Global Config tab with ID naming, logging, validation, build safety, layout, and export options" loading="lazy"></a>
+  <figcaption>Global Config tab with ID naming, logging, validation, build safety, layout, and export options</figcaption>
+</figure>
+        <nav aria-label="Page navigation" class="page-nav"><a class="prev" href="examples.html"><span class="label">Previous</span><span class="title">&larr; Examples</span></a><a class="next" href="troubleshooting.html"><span class="label">Next</span><span class="title">Troubleshooting &rarr;</span></a></nav>
+        <footer class="page-footer">
+          <span>Asset References for Game Creator 2 documentation</span>
+          <span class="footer-links"><a href="https://skywardgames.com.br/" rel="noopener" target="_blank">Website</a><a href="https://www.youtube.com/@skywardgames-youtube" rel="noopener" target="_blank">YouTube</a><a href="https://x.com/skyward_games" rel="noopener" target="_blank">Twitter/X</a></span>
+        </footer>
+      </main>
+      <aside aria-label="On this page" class="toc"><span class="toc-title">On this page</span><nav><a class="toc-h2" href="#naming-ids">Naming IDs</a>
+<a class="toc-h2" href="#categories-and-tags">Categories And Tags</a>
+<a class="toc-h2" href="#direct-first">Direct First</a>
+<a class="toc-h2" href="#stream-intentionally">Stream Intentionally</a>
+<a class="toc-h2" href="#keep-disabled-entries-visible">Keep Disabled Entries Visible</a>
+<a class="toc-h2" href="#avoid-scene-objects">Avoid Scene Objects</a>
+<a class="toc-h2" href="#validate-after-content-changes">Validate After Content Changes</a></nav></aside>
+    </div>
+  </div>
+  <script src="assets/script.js"></script>
+</body>
+</html>

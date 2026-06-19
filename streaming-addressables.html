@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streaming &amp; Addressables · Asset References for Game Creator 2</title>
+  <meta name="description" content="Centralized asset lookup and streaming workflows for smarter Game Creator 2 projects.">
+  <meta name="theme-color" content="#fff8f1">
+  <meta property="og:title" content="Streaming &amp; Addressables · Asset References for Game Creator 2">
+  <meta property="og:description" content="Centralized asset lookup and streaming workflows for smarter Game Creator 2 projects.">
+  <meta property="og:image" content="assets/icon.png">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div aria-hidden="true" class="reading-progress" data-reading-progress></div>
+  <div class="topbar">
+    
+<a aria-label="Documentation home" class="brand" href="index.html">
+  <span class="brand-mark"><img src="assets/icon.png" alt="" aria-hidden="true"></span>
+  <span><span class="brand-title">Asset References</span><span class="brand-subtitle">Game Creator 2 Module</span></span>
+</a>
+    <div class="topbar-actions">
+      <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true" class="icon">☾</span><span class="label">Dark</span></button>
+      <button class="menu-btn" data-menu type="button">Menu</button>
+    </div>
+  </div>
+  <div class="layout">
+    <aside class="sidebar">
+      
+<a aria-label="Documentation home" class="brand" href="index.html">
+  <span class="brand-mark"><img src="assets/icon.png" alt="" aria-hidden="true"></span>
+  <span><span class="brand-title">Asset References</span><span class="brand-subtitle">Game Creator 2 Module</span></span>
+</a>
+      <label class="search-wrap"><span class="sr-only">Search documentation</span><input class="search" data-search placeholder="Search documentation..." type="search"></label>
+      <nav aria-label="Documentation navigation" class="nav"><a class="nav-link" data-page="index.html" href="index.html">Introduction</a>
+<a class="nav-link" data-page="getting-started.html" href="getting-started.html">Getting Started</a>
+<a class="nav-link" data-page="database-manager.html" href="database-manager.html">Database Manager</a>
+<a class="nav-link" data-page="register-and-select.html" href="register-and-select.html">Register & Select</a>
+<a class="nav-link" data-page="streaming-addressables.html" href="streaming-addressables.html">Streaming & Addressables</a>
+<a class="nav-link" data-page="game-creator-integration.html" href="game-creator-integration.html">Game Creator Integration</a>
+<a class="nav-link" data-page="runtime-api.html" href="runtime-api.html">Runtime API</a>
+<a class="nav-link" data-page="validation-and-usage.html" href="validation-and-usage.html">Validation & Usage</a>
+<a class="nav-link" data-page="examples.html" href="examples.html">Examples</a>
+<a class="nav-link" data-page="best-practices.html" href="best-practices.html">Best Practices</a>
+<a class="nav-link" data-page="troubleshooting.html" href="troubleshooting.html">Troubleshooting</a>
+<a class="nav-link" data-page="changelog.html" href="changelog.html">Changelog</a></nav>
+      <div class="sidebar-actions">
+        <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true" class="icon">☾</span><span class="label">Dark</span></button>
+      </div>
+      <div class="sidebar-footer">
+        <span>Skyward Games</span>
+        <a href="https://skywardgames.com.br/" rel="noopener" target="_blank">Website</a>
+        <a href="https://discord.gg/DTXjRH5TVz" rel="noopener" target="_blank">Support Discord</a>
+      </div>
+    </aside>
+    <div class="content">
+      <main class="page" id="main-content">
+        <h1 id="streaming-addressables"><a class="anchor" href="#streaming-addressables" aria-label="Link to this section">#</a>Streaming &amp; Addressables</h1>
+<p>Direct references are the default. Streamed references use Unity Addressables for dynamic loading while preserving the same selectors and IDs.</p>
+<h2 id="direct-vs-streamed"><a class="anchor" href="#direct-vs-streamed" aria-label="Link to this section">#</a>Direct vs Streamed</h2>
+<table><thead><tr><th>Mode</th><th>Best for</th><th>Runtime behavior</th></tr></thead><tbody><tr><td>Direct</td><td>Small or always-needed assets, simple projects, fast setup.</td><td>Serialized asset reference is cached and resolved synchronously.</td></tr><tr><td>Streamed</td><td>Large optional content, memory-sensitive assets, delayed loading.</td><td>Asset is registered in Addressables and loaded through the Addressables-backed loader.</td></tr></tbody></table>
+<h2 id="addressables-dependency"><a class="anchor" href="#addressables-dependency" aria-label="Link to this section">#</a>Addressables Dependency</h2>
+<p>Addressables is required only for Streamed references. If the package is missing, the database shows <code>Addressables Not Installed</code> and offers an inline install path.</p>
+<h2 id="streaming-settings"><a class="anchor" href="#streaming-settings" aria-label="Link to this section">#</a>Streaming Settings</h2>
+<p>When an entry is set to <code>Streamed</code>, its Streaming Settings panel controls:</p>
+<ul>
+<li>Address: defaults to the Reference ID.</li>
+<li>Group: defaults to the package&#x27;s Asset References group.</li>
+<li>Labels: defaults from tags and category.</li>
+<li>Preload policy.</li>
+<li>Release policy.</li>
+</ul>
+
+<figure class="media-figure">
+  <div class="media-head"><span class="media-kind">Screenshot</span><a class="media-open" href="assets/media/streaming-settings.png" rel="noopener" target="_blank">Open full size</a></div>
+  <a class="media-link" href="assets/media/streaming-settings.png" rel="noopener" target="_blank"><img src="assets/media/streaming-settings.png" alt="Streaming Settings panel showing synchronized Addressables address, group, labels, preload policy, and release policy" loading="lazy"></a>
+  <figcaption>Streaming Settings panel showing synchronized Addressables address, group, labels, preload policy, and release policy</figcaption>
+</figure>
+<h2 id="sync-status"><a class="anchor" href="#sync-status" aria-label="Link to this section">#</a>Sync Status</h2>
+<p>The editor displays live streamed metadata status:</p>
+<table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>Synced</td><td>Reference settings and Addressables metadata match.</td></tr><tr><td>Mismatch</td><td>Address, group, labels, or GUID registration drifted. Use <code>Sync Now</code> or <code>Repair Streamed</code>.</td></tr><tr><td>Addressables Not Installed</td><td>Streamed references need the Addressables package to load at runtime.</td></tr></tbody></table>
+<h2 id="preload-policies"><a class="anchor" href="#preload-policies" aria-label="Link to this section">#</a>Preload Policies</h2>
+<table><thead><tr><th>Policy</th><th>Behavior</th></tr></thead><tbody><tr><td>Auto</td><td>Load on demand when first requested.</td></tr><tr><td>Preload On Start</td><td>Preload when the game startup sequence is finished.</td></tr><tr><td>On Scene Load</td><td>Preload when a scene is loaded.</td></tr><tr><td>Manual</td><td>Never preload automatically; use C# or GC2 instructions.</td></tr></tbody></table>
+<h2 id="release-policies"><a class="anchor" href="#release-policies" aria-label="Link to this section">#</a>Release Policies</h2>
+<table><thead><tr><th>Policy</th><th>Behavior</th></tr></thead><tbody><tr><td>Auto</td><td>Release streamed assets when the active scene changes.</td></tr><tr><td>Manual</td><td>Keep streamed assets loaded until code or instructions release them.</td></tr><tr><td>Immediate</td><td>Release immediately after resolve; useful for prefab instantiation patterns.</td></tr></tbody></table>
+<h2 id="runtime-debugging"><a class="anchor" href="#runtime-debugging" aria-label="Link to this section">#</a>Runtime Debugging</h2>
+<p>Use the Runtime Debugger to inspect loaded/unloaded state, preload streamed references, release streamed references, ping assets, inspect usages, and validate health during Play Mode.</p>
+
+<figure class="media-figure">
+  <div class="media-head"><span class="media-kind">Screenshot</span><a class="media-open" href="assets/media/ar-debugger.png" rel="noopener" target="_blank">Open full size</a></div>
+  <a class="media-link" href="assets/media/ar-debugger.png" rel="noopener" target="_blank"><img src="assets/media/ar-debugger.png" alt="Runtime debugger panel showing loaded and unloaded references" loading="lazy"></a>
+  <figcaption>Runtime debugger panel showing loaded and unloaded references</figcaption>
+</figure>
+        <nav aria-label="Page navigation" class="page-nav"><a class="prev" href="register-and-select.html"><span class="label">Previous</span><span class="title">&larr; Register & Select</span></a><a class="next" href="game-creator-integration.html"><span class="label">Next</span><span class="title">Game Creator Integration &rarr;</span></a></nav>
+        <footer class="page-footer">
+          <span>Asset References for Game Creator 2 documentation</span>
+          <span class="footer-links"><a href="https://skywardgames.com.br/" rel="noopener" target="_blank">Website</a><a href="https://www.youtube.com/@skywardgames-youtube" rel="noopener" target="_blank">YouTube</a><a href="https://x.com/skyward_games" rel="noopener" target="_blank">Twitter/X</a></span>
+        </footer>
+      </main>
+      <aside aria-label="On this page" class="toc"><span class="toc-title">On this page</span><nav><a class="toc-h2" href="#direct-vs-streamed">Direct vs Streamed</a>
+<a class="toc-h2" href="#addressables-dependency">Addressables Dependency</a>
+<a class="toc-h2" href="#streaming-settings">Streaming Settings</a>
+<a class="toc-h2" href="#sync-status">Sync Status</a>
+<a class="toc-h2" href="#preload-policies">Preload Policies</a>
+<a class="toc-h2" href="#release-policies">Release Policies</a>
+<a class="toc-h2" href="#runtime-debugging">Runtime Debugging</a></nav></aside>
+    </div>
+  </div>
+  <script src="assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Creator Integration · Asset References for Game Creator 2</title>
+  <meta name="description" content="Centralized asset lookup and streaming workflows for smarter Game Creator 2 projects.">
+  <meta name="theme-color" content="#fff8f1">
+  <meta property="og:title" content="Game Creator Integration · Asset References for Game Creator 2">
+  <meta property="og:description" content="Centralized asset lookup and streaming workflows for smarter Game Creator 2 projects.">
+  <meta property="og:image" content="assets/icon.png">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div aria-hidden="true" class="reading-progress" data-reading-progress></div>
+  <div class="topbar">
+    
+<a aria-label="Documentation home" class="brand" href="index.html">
+  <span class="brand-mark"><img src="assets/icon.png" alt="" aria-hidden="true"></span>
+  <span><span class="brand-title">Asset References</span><span class="brand-subtitle">Game Creator 2 Module</span></span>
+</a>
+    <div class="topbar-actions">
+      <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true" class="icon">☾</span><span class="label">Dark</span></button>
+      <button class="menu-btn" data-menu type="button">Menu</button>
+    </div>
+  </div>
+  <div class="layout">
+    <aside class="sidebar">
+      
+<a aria-label="Documentation home" class="brand" href="index.html">
+  <span class="brand-mark"><img src="assets/icon.png" alt="" aria-hidden="true"></span>
+  <span><span class="brand-title">Asset References</span><span class="brand-subtitle">Game Creator 2 Module</span></span>
+</a>
+      <label class="search-wrap"><span class="sr-only">Search documentation</span><input class="search" data-search placeholder="Search documentation..." type="search"></label>
+      <nav aria-label="Documentation navigation" class="nav"><a class="nav-link" data-page="index.html" href="index.html">Introduction</a>
+<a class="nav-link" data-page="getting-started.html" href="getting-started.html">Getting Started</a>
+<a class="nav-link" data-page="database-manager.html" href="database-manager.html">Database Manager</a>
+<a class="nav-link" data-page="register-and-select.html" href="register-and-select.html">Register & Select</a>
+<a class="nav-link" data-page="streaming-addressables.html" href="streaming-addressables.html">Streaming & Addressables</a>
+<a class="nav-link" data-page="game-creator-integration.html" href="game-creator-integration.html">Game Creator Integration</a>
+<a class="nav-link" data-page="runtime-api.html" href="runtime-api.html">Runtime API</a>
+<a class="nav-link" data-page="validation-and-usage.html" href="validation-and-usage.html">Validation & Usage</a>
+<a class="nav-link" data-page="examples.html" href="examples.html">Examples</a>
+<a class="nav-link" data-page="best-practices.html" href="best-practices.html">Best Practices</a>
+<a class="nav-link" data-page="troubleshooting.html" href="troubleshooting.html">Troubleshooting</a>
+<a class="nav-link" data-page="changelog.html" href="changelog.html">Changelog</a></nav>
+      <div class="sidebar-actions">
+        <button class="theme-toggle" data-theme-toggle type="button"><span aria-hidden="true" class="icon">☾</span><span class="label">Dark</span></button>
+      </div>
+      <div class="sidebar-footer">
+        <span>Skyward Games</span>
+        <a href="https://skywardgames.com.br/" rel="noopener" target="_blank">Website</a>
+        <a href="https://discord.gg/DTXjRH5TVz" rel="noopener" target="_blank">Support Discord</a>
+      </div>
+    </aside>
+    <div class="content">
+      <main class="page" id="main-content">
+        <h1 id="game-creator-integration"><a class="anchor" href="#game-creator-integration" aria-label="Link to this section">#</a>Game Creator Integration</h1>
+<p>Asset References integrates with normal Game Creator 2 authoring surfaces so designers can keep using familiar Actions, Conditions, Events, and Properties.</p>
+
+<figure class="media-figure">
+  <div class="media-head"><span class="media-kind">Screenshot</span><a class="media-open" href="assets/media/ai-gc-int.png" rel="noopener" target="_blank">Open full size</a></div>
+  <a class="media-link" href="assets/media/ai-gc-int.png" rel="noopener" target="_blank"><img src="assets/media/ai-gc-int.png" alt="Asset References Game Creator integration overview" loading="lazy"></a>
+  <figcaption>Asset References Game Creator integration overview</figcaption>
+</figure>
+<h2 id="properties"><a class="anchor" href="#properties" aria-label="Link to this section">#</a>Properties</h2>
+<p>Supported Game Creator property getters include:</p>
+<ul>
+<li>GameObject</li>
+<li>AudioClip</li>
+<li>Material</li>
+<li>Sprite</li>
+<li>Texture</li>
+<li>Texture2D</li>
+<li>AnimationClip</li>
+<li>Scene build index</li>
+</ul>
+<p>Other Unity asset types can still be registered and resolved through the runtime API or custom scripts.</p>
+<h2 id="conditions"><a class="anchor" href="#conditions" aria-label="Link to this section">#</a>Conditions</h2>
+<table><thead><tr><th>Condition</th><th>Use it to check</th></tr></thead><tbody><tr><td>Asset Reference Exists</td><td>The selected enabled Reference ID is registered.</td></tr><tr><td>Asset Reference Is Loaded</td><td>A Direct asset is cached or a Streamed asset is loaded.</td></tr><tr><td>Asset Reference Is Enabled</td><td>The enabled reference is present in the runtime cache.</td></tr><tr><td>Asset Reference Load Mode</td><td>The selected reference uses Direct or Streamed mode.</td></tr></tbody></table>
+<h2 id="events"><a class="anchor" href="#events" aria-label="Link to this section">#</a>Events</h2>
+<table><thead><tr><th>Event</th><th>Fires when</th></tr></thead><tbody><tr><td>On Asset Reference Resolved</td><td><code>Get</code> or <code>TryGet</code> resolves successfully.</td></tr><tr><td>On Streamed Asset Loaded</td><td>A Streamed reference finishes loading through <code>TryGet</code> or <code>Preload</code>.</td></tr><tr><td>On Asset Reference Released</td><td>A loaded Streamed reference is released.</td></tr><tr><td>On Asset Reference Missing</td><td>A requested ID cannot be resolved.</td></tr></tbody></table>
+<p>Each event can listen to any reference or filter to one Reference ID.</p>
+<h2 id="instructions"><a class="anchor" href="#instructions" aria-label="Link to this section">#</a>Instructions</h2>
+<p>Streaming and assignment instructions include:</p>
+<ul>
+<li>Preload Streaming Asset</li>
+<li>Release Streaming Asset</li>
+<li>Release All Streaming Assets</li>
+<li>Resolve Game Object Asset Reference</li>
+<li>Resolve Audio Asset Reference</li>
+<li>Resolve Sprite Asset Reference</li>
+<li>Resolve Texture Asset Reference</li>
+<li>Resolve Material Asset Reference</li>
+<li>Resolve Animation Asset Reference</li>
+<li>Resolve Scene Asset Reference</li>
+<li>Set Local Asset Reference</li>
+<li>Set Global Asset Reference</li>
+</ul>
+<h2 id="local-and-global-variables"><a class="anchor" href="#local-and-global-variables" aria-label="Link to this section">#</a>Local And Global Variables</h2>
+<p>Use Asset Reference variables when a Game Creator workflow needs to store which registered reference is active. Variables store IDs and defer actual loading to the <code>AssetReferences</code> facade.</p>
+        <nav aria-label="Page navigation" class="page-nav"><a class="prev" href="streaming-addressables.html"><span class="label">Previous</span><span class="title">&larr; Streaming & Addressables</span></a><a class="next" href="runtime-api.html"><span class="label">Next</span><span class="title">Runtime API &rarr;</span></a></nav>
+        <footer class="page-footer">
+          <span>Asset References for Game Creator 2 documentation</span>
+          <span class="footer-links"><a href="https://skywardgames.com.br/" rel="noopener" target="_blank">Website</a><a href="https://www.youtube.com/@skywardgames-youtube" rel="noopener" target="_blank">YouTube</a><a href="https://x.com/skyward_games" rel="noopener" target="_blank">Twitter/X</a></span>
+        </footer>
+      </main>
+      <aside aria-label="On this page" class="toc"><span class="toc-title">On this page</span><nav><a class="toc-h2" href="#properties">Properties</a>
+<a class="toc-h2" href="#conditions">Conditions</a>
+<a class="toc-h2" href="#events">Events</a>
+<a class="toc-h2" href="#instructions">Instructions</a>
+<a class="toc-h2" href="#local-and-global-variables">Local And Global Variables</a></nav></aside>
+    </div>
+  </div>
+  <script src="assets/script.js"></script>
+</body>
+</html>
