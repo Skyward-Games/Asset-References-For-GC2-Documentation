@@ -15,6 +15,72 @@ const closeMobileNav = () => {
   if (menu) menu.setAttribute('aria-expanded', 'false');
 };
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const navigationDelay = 180;
+
+const isPlainLeftClick = (event) => (
+  event.button === 0 &&
+  !event.metaKey &&
+  !event.ctrlKey &&
+  !event.shiftKey &&
+  !event.altKey
+);
+
+const getSameSitePageTarget = (link) => {
+  if (!link || link.hasAttribute('download') || link.classList.contains('media-link')) return null;
+
+  const target = link.getAttribute('target');
+  if (target && target.toLowerCase() !== '_self') return null;
+
+  const rawHref = link.getAttribute('href');
+  if (!rawHref || rawHref.startsWith('#')) return null;
+
+  const url = new URL(link.href, window.location.href);
+  const current = new URL(window.location.href);
+  const ignoredProtocols = new Set(['mailto:', 'tel:', 'javascript:']);
+
+  if (ignoredProtocols.has(url.protocol)) return null;
+  if (url.origin !== current.origin) return null;
+
+  const isHashOnlyNavigation =
+    url.pathname === current.pathname &&
+    url.search === current.search &&
+    url.hash;
+
+  if (isHashOnlyNavigation) return null;
+  if (!url.pathname.endsWith('.html') && !url.pathname.endsWith('/')) return null;
+
+  return url.href;
+};
+
+const navigateWithFade = (event) => {
+  if (!isPlainLeftClick(event)) return;
+
+  const targetHref = getSameSitePageTarget(event.currentTarget);
+  if (!targetHref) return;
+
+  event.preventDefault();
+  closeMobileNav();
+
+  if (prefersReducedMotion.matches) {
+    window.location.href = targetHref;
+    return;
+  }
+
+  body.classList.add('is-navigating');
+  window.setTimeout(() => {
+    window.location.href = targetHref;
+  }, navigationDelay);
+};
+
+document.querySelectorAll('a[href]').forEach((link) => {
+  link.addEventListener('click', navigateWithFade);
+});
+
+window.addEventListener('pageshow', () => {
+  body.classList.remove('is-navigating');
+});
+
 if (menu) {
   menu.setAttribute('aria-expanded', 'false');
   menu.addEventListener('click', () => {

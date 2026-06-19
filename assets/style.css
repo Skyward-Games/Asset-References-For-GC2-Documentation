@@ -10,10 +10,10 @@
   --surface-soft: #fbf5eb;
   --surface-tinted: #fdf0db;
   --sidebar: rgba(253, 250, 245, 0.85);
-  --text: #524b42;
-  --text-strong: #1f1a14;
-  --muted: #64748b;
-  --muted-2: #ab9f8f;
+  --text: #665d52;
+  --text-strong: #3a332b;
+  --muted: #7d7468;
+  --muted-2: #b4a795;
   --line: rgba(234, 220, 200, 0.5);
   --line-strong: rgba(246, 168, 0, 0.35);
   --accent: #d97706; /* Rich amber-600 */
@@ -32,9 +32,9 @@
   --sidebar-width: 308px;
   --toc-width: 240px;
   --content-width: 920px;
-  --shadow-sm: 0 4px 12px rgba(31, 26, 20, 0.03), 0 1px 2px rgba(31, 26, 20, 0.05);
-  --shadow: 0 12px 30px rgba(31, 26, 20, 0.06), 0 4px 8px rgba(31, 26, 20, 0.04);
-  --shadow-lg: 0 24px 60px rgba(31, 26, 20, 0.12), 0 8px 16px rgba(31, 26, 20, 0.06);
+  --shadow-sm: 0 4px 12px rgba(58, 51, 43, 0.025), 0 1px 2px rgba(58, 51, 43, 0.04);
+  --shadow: 0 12px 30px rgba(58, 51, 43, 0.05), 0 4px 8px rgba(58, 51, 43, 0.035);
+  --shadow-lg: 0 24px 60px rgba(58, 51, 43, 0.10), 0 8px 16px rgba(58, 51, 43, 0.05);
   --transition-speed: 0.3s;
   --transition-curve: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -136,10 +136,15 @@ a:hover { text-decoration: underline; color: var(--accent-strong); }
   box-shadow: 0 0 12px rgba(246, 168, 0, 0.4); 
 }
 
-/* Page fade-in entry animation for Content Area */
+/* Page fade transitions for Content Area */
 @keyframes contentFadeIn {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes contentFadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(4px); }
 }
 
 .layout { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); min-height: 100vh; }
@@ -340,8 +345,15 @@ a:hover { text-decoration: underline; color: var(--accent-strong); }
   justify-content: center; 
   gap: 48px; 
   padding: 56px 48px 80px; 
-  animation: contentFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: contentFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
 }
+
+body.is-navigating .content {
+  pointer-events: none;
+  animation: contentFadeOut 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
 .page { min-width: 0; overflow-wrap: break-word; }
 .toc { 
   position: sticky; 
@@ -702,4 +714,5 @@ tr:hover td { background-color: rgba(246, 168, 0, 0.015); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .doc-card:hover { transform: none; }
+  body.is-navigating .content { animation: none !important; }
 }
